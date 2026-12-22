@@ -103,12 +103,3 @@ client.on('messageCreate', async message => {
 });
 
 client.login( process.env.DISCORD_TOKEN );
-
-function msToHMS(ms) {
-  let seconds = ms / 1000; //將毫秒轉換為秒
-  const hours = parseInt( seconds / 3600 ); //將可以轉為小時的秒轉換為小時
-  seconds = seconds % 3600; //去除已轉換為小時的秒
-  const minutes = parseInt( seconds / 60 ); //將可以轉為分鐘的秒轉換為分鐘
-  seconds = seconds % 60; //去除已轉換為分鐘的秒
-  return(`${hours}:${minutes}:${~~(seconds)}`); //回傳轉換後的結果，秒數進行四捨五入
-}
