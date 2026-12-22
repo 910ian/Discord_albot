@@ -47,6 +47,7 @@ client.on('interactionCreate', async interaction => {
     }
 
     try {
+      await interaction.deferReply();
       const thread = await interaction.channel.threads.create({
         name: `📷 ${name}`,
         autoArchiveDuration: ThreadAutoArchiveDuration.OneWeek,  //一週沒有新訊息就自動封存，因為DC有活躍討論串上限
@@ -58,7 +59,7 @@ client.on('interactionCreate', async interaction => {
       await interaction.reply(`已建立相簿：${thread}`);
     } catch (error) {
       console.error(error);
-      await interaction.reply({ content: '建立相簿失敗，請確認機器人有「建立公開討論串」的權限', flags: MessageFlags.Ephemeral });
+      await interaction.editReply({ content: '建立相簿失敗，請確認機器人有「建立公開討論串」的權限', flags: MessageFlags.Ephemeral });
     }
   }
 });
@@ -79,7 +80,9 @@ client.on('messageCreate', async message => {
     try {
       if (image.size > MAX_UPLOAD_SIZE) throw new Error(`檔案太大（${image.size} bytes）`);
 
-      const data = Buffer.from(await (await fetch(image.url)).arrayBuffer()).toString('base64');
+      const download = await fetch(image.url);
+      if (!download.ok) throw new Error(`fail download from Discord (HTTP ${downloadstatus})`);  
+      const data = Buffer.from(await (download.arrayBuffer()).arrayBuffer()).toString('base64');
       const res = await fetch(process.env.DRIVE_UPLOAD_URL, {
         method: 'POST',
         body: JSON.stringify({
