@@ -19,6 +19,7 @@ const commands = [
         name: 'name',
         description: '相簿名稱',
         required: true,
+        max_length: 97,  //留三個字元給相機符號
       }
     ]
   }
