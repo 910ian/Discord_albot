@@ -1,4 +1,13 @@
 {
+  "name": "albot",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
   "dependencies": {
     "discord.js": "^14.27.0"
   }
